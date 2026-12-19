@@ -4,122 +4,325 @@
     "handle": "Alex0sborn",
     "email": "alex.osborn@queensu.ca",
     "x": "https://x.com/Alex0sborn",
-    "linkedin": "https://www.linkedin.com/",
-    "location": "Kingston / Vancouver",
+    "linkedin": "https://www.linkedin.com/in/alex-osborn/",
+    "location": "Toronto / Vancouver",
     "school": "Queen's Commerce '27",
-    "bio": "I trade my own money, build small things, and write down what I'm looking at. Right now that's mostly startups, energy, deep tech, fintech and alt markets.",
-    "open": "Looking for 2027 roles at startups, in markets, or in tech sales.",
-    "currently": "Starting a public log on energy and startups.",
-    "offline": "Golf, mostly.",
-    "github": ""
+    "bio": "I trade my own money, build companies, and like explaining the thinking behind my calls.",
+    "open": "Looking for 2027 roles at startups and fast-moving companies.",
+    "currently": "Paying attention to wealth management, AI and cybersecurity.",
+    "offline": "Golf, poker, skiing, DJing, running.",
+    "github": "Alex-O11"
   },
   "sectors": [
+    {
+      "id": "wealth",
+      "name": "Wealth management",
+      "line": "How AI is changing private wealth, and what's left for the advisor to do."
+    },
     {
       "id": "startups",
       "name": "Startups",
       "line": "Early-stage companies, and how small teams find their first customers."
     },
     {
-      "id": "energy",
-      "name": "Energy",
-      "line": "Power for AI: the grid, firm generation, and who can get connected fastest."
-    },
-    {
-      "id": "deeptech",
-      "name": "Deep tech",
-      "line": "Hard engineering bets that take years: nuclear, compute, robotics."
-    },
-    {
-      "id": "fintech",
-      "name": "Fintech",
-      "line": "Stablecoins, tokenization and the plumbing under payments."
-    },
-    {
       "id": "altmarkets",
       "name": "Alt markets",
       "line": "Prediction markets, event contracts and anything priced off-exchange."
+    },
+    {
+      "id": "energy",
+      "name": "Energy",
+      "line": "Power, the grid and what AI needs to run."
+    },
+    {
+      "id": "sports",
+      "name": "Sports business",
+      "line": "Who's buying teams and why."
     }
   ],
-  "notes": [
-    {
-      "pinned": true,
-      "date": "2026-12-18",
-      "sector": "altmarkets",
-      "title": "Why I trade my own account",
-      "body": [
-        "ODV started in 2022 as a newsletter explaining crypto to people who didn't grow up online. It turned into a place to trade my own capital and keep honest score.",
-        "These days it's event-driven relative value across prediction markets and futures. I built the reporting myself so every number can be checked. Up 21% so far in 2026."
-      ]
-    },
-    {
-      "date": "2026-12-18",
-      "sector": "energy",
-      "title": "AI's bottleneck is a power plant",
-      "body": [
-        "Everyone's watching chips. I've been watching electricity. GPUs show up in months. New generation and transmission take years.",
-        "Starting a short series on X about this. First up: the interconnection queue."
-      ],
-      "link": {
-        "label": "Follow along on X",
-        "url": "https://x.com/Alex0sborn"
-      }
-    },
-    {
-      "date": "2026-12-18",
-      "sector": "startups",
-      "title": "Ship small, learn fast",
-      "body": [
-        "This year I stood up a Shopify brand selling beach sport balls to North America, on top of trading my own account. Nobody had to sign off on either. Both taught me more than any case comp did.",
-        "I want my next job to feel like that."
-      ]
-    },
-    {
-      "date": "2026-12-18",
-      "sector": "altmarkets",
-      "title": "Every headline is a price now",
-      "body": [
-        "Prediction markets turn news into odds in seconds. I built a system that reads new releases with an LLM and trades the contracts they move.",
-        "The model isn't the edge. Knowing which events matter, and sizing properly, is."
-      ]
-    }
-  ],
+  "notes": [],
   "building": [
     {
       "name": "Osborn Digital Ventures",
+      "logo": "assets/logo-odv.jpg",
       "role": "Founder",
       "when": "2022 to now",
-      "text": "Trading my own capital across prediction markets and futures. Built the whole setup: policy, accounts, an IBKR reporting pipeline and a track-record site."
-    },
-    {
-      "name": "Agentic trading system",
-      "role": "In progress",
-      "when": "2026",
-      "text": "A set of agents for data, news, trade ideas, execution and sizing, with one overseer and a dashboard I can actually audit."
-    },
-    {
-      "name": "Bonito Sport",
-      "role": "Founder",
-      "when": "2026",
-      "text": "Altinha and futevôlei balls for North American beaches. Shopify store, dropship supply, ships to Canada and the US."
+      "text": "Trading my own capital with event-driven, relative value strategies across prediction markets and futures.",
+      "timeline": [
+        [
+          "Now",
+          "Building an agentic trading system: agents for data, news, trade ideas, execution and sizing, with one overseer and a dashboard I can audit."
+        ],
+        [
+          "2026",
+          "Up 21% so far this year."
+        ],
+        [
+          "Then",
+          "Turned it into a trading operation for my own capital, with an investment policy, account structure, an IBKR reporting pipeline and a track-record site."
+        ],
+        [
+          "2022",
+          "Started as a subscription newsletter that made blockchain and new technology understandable for non-technical readers."
+        ]
+      ]
     }
   ],
   "experience": [
     {
-      "name": "RBCx",
-      "role": "Strategy & Analytics",
-      "when": "Summer",
-      "text": "Stablecoin and blockchain strategy for RBC's tech and venture arm. Presented to senior leadership."
+      "name": "Queen's Entrepreneurs' Competition",
+      "logo": "assets/logo-qec.jpg",
+      "where": "Kingston, ON",
+      "when": "Mar 2024 to now",
+      "roles": [
+        [
+          "Financial Director",
+          "Mar 2026 to now"
+        ],
+        [
+          "Sponsorship Director",
+          "Sep 2025 to Apr 2026"
+        ],
+        [
+          "Sponsorship Coordinator",
+          "Mar 2024 to Sep 2025"
+        ]
+      ],
+      "stats": [
+        "$75K+ raised as Sponsorship Director",
+        "$45K+ raised as Coordinator"
+      ],
+      "text": [
+        "I joined the sponsorship team as a coordinator, building relationships with alumni, past sponsors and entrepreneurs. As Sponsorship Director I ran the whole strategy and raised over $75,000, up 50% on the year before.",
+        "Now I run the finances: budgeting, forecasting and allocating funds across teams for one of Canada's leading undergraduate business competitions."
+      ],
+      "tag": "Promoted twice in two years; sponsorship revenue up 50% under my lead."
     },
     {
-      "name": "Queen's Entrepreneurship Competition",
-      "role": "Finance Director",
-      "when": "2026 to 27",
-      "text": "Run the finances. Before that I ran sponsorship and closed over $75K from corporate and VC sponsors."
+      "name": "Shoreline Systems",
+      "logo": "assets/logo-shoreline.jpg",
+      "where": "Vancouver, BC",
+      "when": "Summer 2026",
+      "roles": [
+        [
+          "Co-founder",
+          "Summer 2026"
+        ]
+      ],
+      "stats": [
+        "Cold calling and outreach",
+        "n8n",
+        "Stripe",
+        "Client websites",
+        "Intake and onboarding"
+      ],
+      "text": [
+        "I co-founded an agency that sold AI automation to small businesses in Vancouver: AI receptionists, email automation, outreach and other tools that took repetitive work off owners' plates.",
+        "We built the automations in n8n, built websites for multiple clients, and ran each client through an intake and onboarding process that set what we'd build before we built it. Billing ran through Stripe.",
+        "We found every client ourselves through cold outreach and cold calling, then sold the work, delivered it and kept it running."
+      ],
+      "tag": "Five figures in revenue in one summer."
+    },
+    {
+      "name": "RBCx",
+      "logo": "assets/logo-rbcx.jpg",
+      "where": "Toronto, ON",
+      "when": "May to Aug 2025",
+      "roles": [
+        [
+          "Intern, Strategy & Analytics",
+          "May to Aug 2025"
+        ]
+      ],
+      "stats": [],
+      "text": [
+        "I spent the summer on RBCx's strategy and analytics team, working on research and analysis for crypto strategy, auto finance R&D and market opportunity assessments.",
+        "It was my first close look at where banking, technology and venture meet."
+      ],
+      "tag": "Presented stablecoin and blockchain strategy to senior leadership."
+    },
+    {
+      "name": "Smith School of Business, Queen's University",
+      "logo": "assets/logo-smith.jpg",
+      "where": "Kingston, ON",
+      "when": "2023 to 2027",
+      "roles": [
+        [
+          "Commerce student and collegiate golfer",
+          "Jul 2023 to now"
+        ]
+      ],
+      "stats": [],
+      "text": [
+        "Commerce at Smith School of Business, graduating in 2027, while playing on the varsity golf team."
+      ],
+      "tag": "Represented Queen's at the national golf championship."
+    },
+    {
+      "name": "Columbia University",
+      "logo": "assets/logo-columbia.jpg",
+      "where": "New York, NY",
+      "when": "Summer 2022",
+      "roles": [
+        [
+          "Pre-college: Entrepreneurship and Innovation",
+          "Jul to Aug 2022"
+        ]
+      ],
+      "stats": [],
+      "text": [
+        "A summer program on founding and running new ventures, led by Dr. Jack McGourty.",
+        "My group built a social app that shows what's happening near you, like a pickup soccer or basketball game or a music festival, and who's going. We won the whole competition."
+      ],
+      "tag": "Won the program's venture competition."
     }
   ],
   "about": [
     "I grew up in Vancouver and I'm finishing Commerce at Queen's. Most of what I know I learned building things on my own time.",
-    "I'm drawn to two things: markets, especially the quantitative side, and selling. Both reward doing the homework, sizing your bets and being fine hearing no.",
-    "Outside of that I play on the Queen's golf team, DJ house music, and watch a lot of films."
-  ]
+    "I've always liked both sides of money: making the trade, and explaining it. ODV started as a newsletter that made crypto understandable for people who didn't grow up online, and grew into a place to trade my own capital. Wealth management is where those two jobs meet, which is why I'm writing about how AI is changing it.",
+    "I'm also drawn to selling. Markets and sales reward the same habits: do the homework, size your bets, and be fine hearing no.",
+    "Away from screens I'm usually on a golf course, a ski hill or making music. More below."
+  ],
+  "offline": [
+    {
+      "title": "Golf",
+      "line": "On the Queen's golf team and played the national championship. +2.5 handicap.",
+      "tag": "Competitive"
+    },
+    {
+      "title": "Poker",
+      "line": "Really passionate about it. I love the mix of math, reading people and making calls without all the information.",
+      "tag": "Passion"
+    },
+    {
+      "title": "Skiing",
+      "line": "Whistler whenever I'm home. The banner up top is the view I miss most in Ontario.",
+      "tag": "Every winter"
+    },
+    {
+      "title": "Music and DJing",
+      "line": "I produce and DJ tech house and deep house.",
+      "tag": "Weekends"
+    },
+    {
+      "title": "Running",
+      "line": "Easy runs to reset between everything else.",
+      "tag": "Most weeks"
+    }
+  ],
+  "watching": [
+    {
+      "id": "wealth",
+      "name": "Wealth management",
+      "line": "How AI is changing private wealth, and what's left for the advisor.",
+      "items": []
+    },
+    {
+      "id": "crypto",
+      "name": "Crypto",
+      "line": "Where I think crypto could break, and where it's actually working.",
+      "items": []
+    },
+    {
+      "id": "cyber",
+      "name": "Cyber threats",
+      "line": "Attacks that caught my attention, and the ones I think are coming.",
+      "items": []
+    }
+  ],
+  "graph": {
+    "hubs": [
+      {
+        "id": "ai",
+        "label": "AI"
+      }
+    ],
+    "topics": [
+      {
+        "id": "ai-advisors",
+        "label": "AI advisor tools",
+        "links": [
+          "wealth",
+          "ai"
+        ]
+      },
+      {
+        "id": "advisor-job",
+        "label": "The advisor's job",
+        "links": [
+          "wealth"
+        ]
+      },
+      {
+        "id": "deepfakes",
+        "label": "Deepfake fraud",
+        "links": [
+          "wealth",
+          "cyber",
+          "ai"
+        ]
+      },
+      {
+        "id": "quantum",
+        "label": "Quantum risk",
+        "links": [
+          "crypto",
+          "cyber"
+        ]
+      },
+      {
+        "id": "stablecoins",
+        "label": "Stablecoins",
+        "links": [
+          "crypto",
+          "wealth"
+        ]
+      },
+      {
+        "id": "hacks",
+        "label": "Exchange hacks",
+        "links": [
+          "crypto",
+          "cyber"
+        ]
+      },
+      {
+        "id": "wrench",
+        "label": "Wrench attacks",
+        "links": [
+          "crypto"
+        ]
+      },
+      {
+        "id": "ai-attacks",
+        "label": "AI-run attacks",
+        "links": [
+          "cyber",
+          "ai"
+        ]
+      },
+      {
+        "id": "suppliers",
+        "label": "Supplier attacks",
+        "links": [
+          "cyber"
+        ]
+      },
+      {
+        "id": "devices",
+        "label": "Connected devices",
+        "links": [
+          "cyber"
+        ]
+      },
+      {
+        "id": "tokenization",
+        "label": "Tokenization",
+        "links": [
+          "crypto",
+          "wealth"
+        ]
+      }
+    ]
+  }
 }

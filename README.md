@@ -10,11 +10,9 @@ Plain HTML, CSS and JavaScript. No build step, no framework.
 - `content.json` – **all the words on the site.** Edit this to change anything. Set `profile.github` to your GitHub username to show a GitHub link.
 - `assets/` – optional media (the site falls back to the drawn scene if these are missing):
   - `assets/avatar.jpg` – square photo of you (replaces the "AO" circle)
-  - `assets/hero-bg.mp4` – looping background video, 3:1 (e.g. 2172×724), no subject in it. Or `assets/hero-bg.jpg` for a still.
-  - `assets/hero-fg.png` – the foreground cutout (you, at a desk, etc.), same 3:1 canvas, transparent everywhere else.
-  - `assets/swing/` – optional scroll-scrubbed swing. Easiest: `python tools/make_swing.py swing.mp4 --start <address s> --end <finish s> --impact <impact s>` builds it for you. Manual format: frames `0001.webp`, `0002.webp`… on the same 3:1 transparent canvas, plus `manifest.json` = `{"count": 90, "pattern": "assets/swing/{n}.webp", "pad": 4}`. When present, the drawn golfer is hidden and the frames play over the first quarter of the scroll.
-  - The shot tracer is drawn in code (app.js, `TEE` / `CTRL` / `LAND`). Move those points to match where the ball sits in your footage and where the flag is.
-  - `FOCUS_X` / `FOCUS_Y` set what the opening shot zooms in on (as a share of the scene).
+  - `assets/whistler.jpg` – the scene (1672×941). The intro and the banner are drawn on a canvas from it.
+  - `assets/whistler-sky.webp` + `whistler-skymask.webp` – the sky layer, drifted and masked so the clouds move.
+  - `assets/whistler.json` – where the village lights are (they flicker), plus the top of the run the opening shot starts on.
 
 ## Posting a new note
 
@@ -23,14 +21,14 @@ Add an entry to the top of `"notes"` in `content.json`:
 ```json
 {
   "date": "2027-01-08",
-  "sector": "energy",
+  "sector": "wealth",
   "title": "Short headline in your own words",
   "body": ["First paragraph.", "Second paragraph."],
   "link": { "label": "Thread on X", "url": "https://x.com/Alex0sborn/status/..." }
 }
 ```
 
-`sector` must be one of: `startups`, `energy`, `deeptech`, `fintech`, `altmarkets`. `link` is optional.
+`sector` must be the id of one of the `sectors` in content.json (currently `wealth`, `startups`, `altmarkets`). Add a sector there first if you need a new one. `link` is optional.
 Push to GitHub and Vercel redeploys automatically.
 
 ## Deploying to Vercel
@@ -46,3 +44,19 @@ Or from a terminal in this folder: `npx vercel` then `npx vercel --prod`.
 
 `python3 -m http.server 8000` in this folder, then open http://localhost:8000
 (Opening index.html directly won't load content.json.)
+
+## Watching folders
+
+Each folder in the Watching tab is an entry in `watching` in content.json: an `id` (used in the link, e.g. #watching/wealth), a `name`, a one-line `line`, and `items` (notes with date, title and body). Add a new folder by adding another entry; add a note to a folder by adding to its `items`.
+
+## Adding a post
+
+Notes tab: add an entry to `notes` in content.json:
+
+    {"date": "2027-01-05", "sector": "altmarkets", "title": "Your title", "body": ["First paragraph.", "Second paragraph."]}
+
+`sector` is one of the ids in `sectors` (add a new one there if needed). Add `"pinned": true` to keep a note at the top.
+
+Watching folder: add the same shape (without `sector`) to that folder's `items`. In Crypto you can add `"group": "Bull"` or `"group": "Bear"`; in Cyber threats, `"group": "Recent"` or `"group": "Watch for"`.
+
+While a list is empty, the site shows a "coming soon" card, and it disappears as soon as the first post is in.
