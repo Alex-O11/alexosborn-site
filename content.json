@@ -1,0 +1,125 @@
+{
+  "profile": {
+    "name": "Alex Osborn",
+    "handle": "Alex0sborn",
+    "email": "alex.osborn@queensu.ca",
+    "x": "https://x.com/Alex0sborn",
+    "linkedin": "https://www.linkedin.com/",
+    "location": "Kingston / Vancouver",
+    "school": "Queen's Commerce '27",
+    "bio": "I trade my own money, build small things, and write down what I'm looking at. Right now that's mostly startups, energy, deep tech, fintech and alt markets.",
+    "open": "Looking for 2027 roles at startups, in markets, or in tech sales.",
+    "currently": "Starting a public log on energy and startups.",
+    "offline": "Golf, mostly.",
+    "github": ""
+  },
+  "sectors": [
+    {
+      "id": "startups",
+      "name": "Startups",
+      "line": "Early-stage companies, and how small teams find their first customers."
+    },
+    {
+      "id": "energy",
+      "name": "Energy",
+      "line": "Power for AI: the grid, firm generation, and who can get connected fastest."
+    },
+    {
+      "id": "deeptech",
+      "name": "Deep tech",
+      "line": "Hard engineering bets that take years: nuclear, compute, robotics."
+    },
+    {
+      "id": "fintech",
+      "name": "Fintech",
+      "line": "Stablecoins, tokenization and the plumbing under payments."
+    },
+    {
+      "id": "altmarkets",
+      "name": "Alt markets",
+      "line": "Prediction markets, event contracts and anything priced off-exchange."
+    }
+  ],
+  "notes": [
+    {
+      "pinned": true,
+      "date": "2026-12-18",
+      "sector": "altmarkets",
+      "title": "Why I trade my own account",
+      "body": [
+        "ODV started in 2022 as a newsletter explaining crypto to people who didn't grow up online. It turned into a place to trade my own capital and keep honest score.",
+        "These days it's event-driven relative value across prediction markets and futures. I built the reporting myself so every number can be checked. Up 21% so far in 2026."
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "sector": "energy",
+      "title": "AI's bottleneck is a power plant",
+      "body": [
+        "Everyone's watching chips. I've been watching electricity. GPUs show up in months. New generation and transmission take years.",
+        "Starting a short series on X about this. First up: the interconnection queue."
+      ],
+      "link": {
+        "label": "Follow along on X",
+        "url": "https://x.com/Alex0sborn"
+      }
+    },
+    {
+      "date": "2026-12-18",
+      "sector": "startups",
+      "title": "Ship small, learn fast",
+      "body": [
+        "This year I stood up a Shopify brand selling beach sport balls to North America, on top of trading my own account. Nobody had to sign off on either. Both taught me more than any case comp did.",
+        "I want my next job to feel like that."
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "sector": "altmarkets",
+      "title": "Every headline is a price now",
+      "body": [
+        "Prediction markets turn news into odds in seconds. I built a system that reads new releases with an LLM and trades the contracts they move.",
+        "The model isn't the edge. Knowing which events matter, and sizing properly, is."
+      ]
+    }
+  ],
+  "building": [
+    {
+      "name": "Osborn Digital Ventures",
+      "role": "Founder",
+      "when": "2022 to now",
+      "text": "Trading my own capital across prediction markets and futures. Built the whole setup: policy, accounts, an IBKR reporting pipeline and a track-record site."
+    },
+    {
+      "name": "Agentic trading system",
+      "role": "In progress",
+      "when": "2026",
+      "text": "A set of agents for data, news, trade ideas, execution and sizing, with one overseer and a dashboard I can actually audit."
+    },
+    {
+      "name": "Bonito Sport",
+      "role": "Founder",
+      "when": "2026",
+      "text": "Altinha and futevôlei balls for North American beaches. Shopify store, dropship supply, ships to Canada and the US."
+    }
+  ],
+  "experience": [
+    {
+      "name": "RBCx",
+      "role": "Strategy & Analytics",
+      "when": "Summer",
+      "text": "Stablecoin and blockchain strategy for RBC's tech and venture arm. Presented to senior leadership."
+    },
+    {
+      "name": "Queen's Entrepreneurship Competition",
+      "role": "Finance Director",
+      "when": "2026 to 27",
+      "text": "Run the finances. Before that I ran sponsorship and closed over $75K from corporate and VC sponsors."
+    }
+  ],
+  "about": [
+    "I grew up in Vancouver and I'm finishing Commerce at Queen's. Most of what I know I learned building things on my own time.",
+    "I'm drawn to two things: markets, especially the quantitative side, and selling. Both reward doing the homework, sizing your bets and being fine hearing no.",
+    "Outside of that I play on the Queen's golf team, DJ house music, and watch a lot of films."
+  ]
+}
