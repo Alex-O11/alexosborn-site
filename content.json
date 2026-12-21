@@ -38,9 +38,117 @@
       "id": "sports",
       "name": "Sports business",
       "line": "Who's buying teams and why."
+    },
+    {
+      "id": "personal",
+      "name": "Personal"
     }
   ],
-  "notes": [],
+  "notes": [
+    {
+      "sector": "personal",
+      "pinned": true,
+      "title": "What motivates me",
+      "body": [
+        "Golf, poker, trading, sales. They look pretty different, but I've loved all four for the same reason: I find out quickly how I did.",
+        "In golf it's the number on my card, however good the swing felt. In trading the market tells me within days, sometimes seconds. In sales the owner on the other end of my call either says yes or hangs up.",
+        "Poker taught me the other half. A good call can still lose the hand, so I learned to judge my decisions over hundreds of hands and not just the last one. It changed how I think about trading too.",
+        "The hardest part for me is taking the emotion out of it. I make the call based on what the numbers say, then trust it long before I see any payoff. Sometimes that means taking a step back, or two or three, before anything moves forward: a losing hand, a slow month, a run of calls that go nowhere. It's important for me to stay logical and rational, no matter what my head is telling me. If my reasoning was right, I keep going.",
+        "I like that there's nowhere for me to hide. If my number's bad, it's on me, and I usually know what to fix. I try, see the result, adjust and try again. That loop is what keeps me hooked, and it's how I want to work. Give me something I can measure and I'll keep pushing it."
+      ]
+    },
+    {
+      "sector": "startups",
+      "title": "What's stopping a frontier lab from wiping out the next AI startup?",
+      "body": [
+        "A lot of the AI startups getting funded right now feel like one model update away from zero. Every few weeks a lab ships voice, widgets or a new agent, and another batch of products looks redundant overnight.",
+        "The worry makes sense. Big Tech is set to spend close to $700B on AI this year, and the three frontier labs already take 69% of every enterprise AI dollar.",
+        "But some of the numbers surprised me. Enterprise AI spending hit $176.8B this year, up 5.4x, and $77.3B of that went to apps. Leave the labs out and startups still hold 61% of app spending.",
+        "An MIT Technology Review poll of 250 executives might explain why. Only 17% of companies using copilots report real returns, compared with 73% of those running agents in production. The biggest blockers they named were governance, AI not understanding the business, and reliability.",
+        "So my take is that the moat sits in distribution, real customer relationships and the messy integration work. If a better model makes your product stronger instead of replacing it, you're in a good spot. I'm still forming my view on this, so I'd love to hear from founders building in the space."
+      ],
+      "link": {
+        "url": "https://x.com/Alex0sborn/status/2134866876589031767",
+        "label": "I'm talking about this on X. Follow along"
+      },
+      "sources": [
+        {
+          "url": "https://fortune.com/2026/04/30/big-tech-hyperscalers-will-spend-700-billion-on-ai-infrastructure-this-year-with-no-clear-end-in-sight-eye-on-ai/",
+          "label": "Fortune: Big Tech will spend nearly $700 billion on AI this year (Apr 30, 2026)"
+        },
+        {
+          "url": "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/",
+          "label": "Menlo Ventures: 2026: The State of Enterprise AI (Nov 2026)"
+        },
+        {
+          "url": "https://atlan.com/context-and-chaos/issue/where-ai-pays-off-in-2026-and-what-it-takes/",
+          "label": "MIT Technology Review Insights poll of 250 executives, via Atlan (2026)"
+        }
+      ]
+    },
+    {
+      "sector": "altmarkets",
+      "title": "Is there real money in prediction markets for retail?",
+      "body": [
+        "I first got into crypto in 2019, buying bitcoin while I was still in high school. Since then I've watched pretty much every wave come and go: NFTs, memecoins, airdrops, all of it. Some of it was fun and a lot of it was noise, but it taught me how fast a new market moves before anyone's figured it out.",
+        "So when prediction markets took off, I was drawn in right away. It felt like early crypto again: new markets, messy prices, not many serious players yet. Now that I trade my own money, the question I keep coming back to is simple. Is there actually a way to make money here, and in which markets?",
+        "The numbers aren't friendly. Most people who trade prediction markets lose, and a small group of very active accounts, a lot of them bots, take most of the profit. The big firms are coming in too. Susquehanna is an official market maker, Jump and DRW have built dedicated desks, and Hudson River Trading started trading in November. In any big, busy market, they'll beat me on speed and cost every time.",
+        "But plenty of markets are still too thin for them to bother with, and that's where I think there's room.",
+        "I saw a version of this last year. South Park ran an episode making fun of prediction markets, and markets went up on which words the characters would say. Once a word is said, the bet is basically decided, but the price takes a moment to catch up. I spent that night sketching a bot that would read the transcript live and buy in that gap. Silly market, but the idea stuck with me: anywhere a bet settles on public information, whoever reads it first wins.",
+        "That's something I've been bringing into ODV. I've started building parsers that read the news and act in seconds, aimed at the smaller markets the big shops skip, partly to find out whether retail can compete at all with the bigger firms and the people trading on inside information. I don't think the window lasts forever, since spreads tighten as more firms show up. But right now I want to find out."
+      ],
+      "sources": [
+        {
+          "url": "https://bloomberg.com/news/articles/2026-04-28/most-prediction-market-traders-are-losing-money-while-bots-rack-up-gains",
+          "label": "Bloomberg: Most prediction market traders are losing money while bots rack up gains (Apr 2026)"
+        },
+        {
+          "url": "https://rooseveltinstitute.org/blog/since-kalshis-launch-ordinary-users-have-lost-half-a-billion-dollars/",
+          "label": "Roosevelt Institute: How ordinary users lose money in prediction markets (Jul 2026)"
+        },
+        {
+          "url": "https://www.financemagnates.com/fintech/wall-street-quants-move-into-prediction-markets-to-hunt-for-arbitrage-not-to-bet",
+          "label": "Finance Magnates: Wall Street quants build prediction market desks"
+        },
+        {
+          "url": "https://news.bgov.com/securities-law/hudson-river-trading-joins-wall-streets-prediction-market-shift",
+          "label": "Bloomberg Law: Hudson River Trading joins Wall Street's prediction market shift (Nov 2026)"
+        },
+        {
+          "url": "https://www.risk.net/markets/7963620/will-kalshi-and-polymarket-win-over-prop-shops-don%E2%80%99t-bet-on-it",
+          "label": "Risk.net: Why most prop shops are holding off on prediction markets"
+        },
+        {
+          "url": "https://conference.nber.org/conf_papers/f243677.pdf",
+          "label": "Bartlett and O'Hara (NBER): Adverse selection in prediction markets (2026)"
+        }
+      ]
+    },
+    {
+      "sector": "startups",
+      "title": "Vancouver business owners don't need convincing on AI.",
+      "body": [
+        "This summer my co-founder and I sold AI automation to local businesses in Vancouver: AI receptionists, email automation, outreach. We found every client ourselves, mostly by cold calling.",
+        "I expected the word \"AI\" to make people hang up. It did the opposite. A lot of owners leaned in as soon as I said it, and the next question was almost always some version of \"ok, but how would that work for us?\"",
+        "I wanted to know if that was just Vancouver, so I looked at the data. Most small businesses have tried AI in some form now, but only about 14% have it running in their actual operations. In Canada, more than half are exploring it, and far fewer have it working.",
+        "So I don't think owners feel behind on knowing about AI. They feel behind on using it. They know it matters and don't have time to figure out where it fits. That gap is what we sold into."
+      ],
+      "sources": [
+        {
+          "url": "https://www.goldmansachs.com/community-impact/10000-small-businesses-voices/insights/ai-presents-a-major-opportunity-for-small-businesses",
+          "label": "Goldman Sachs 10,000 Small Businesses: AI survey (Mar 2026)"
+        },
+        {
+          "url": "https://fortune.com/2026/03/18/small-business-ai-slow-integration-across-operations/",
+          "label": "Fortune: Only 14% of small business owners have AI across core operations (Mar 2026)"
+        },
+        {
+          "url": "https://www.cfib-fcei.ca/en/research-economic-analysis/new-phase-of-exploration-ai-usage-and-workforce-impact-in-small-businesses",
+          "label": "CFIB: AI usage in Canadian small businesses (Nov 2026)"
+        }
+      ]
+    }
+  ],
   "building": [
     {
       "name": "Osborn Digital Ventures",
@@ -55,7 +163,7 @@
         ],
         [
           "2026",
-          "Up 21% so far this year."
+          "Up 13% this year, as of December 20."
         ],
         [
           "Then",
@@ -221,7 +329,29 @@
       "id": "crypto",
       "name": "Crypto",
       "line": "Where I think crypto could break, and where it's actually working.",
-      "items": []
+      "items": [
+        {
+          "group": "Stablecoins",
+          "date": "2026-12-20",
+          "title": "Stablecoins are turning into a big buyer of US debt",
+          "body": [
+            "Something I don't think gets talked about enough: stablecoins are becoming one of the bigger buyers of US government debt.",
+            "Tether alone held about $123B in T-bills at the end of September. That's roughly 43% of what every foreign central bank and government holds combined. The BIS also says most dollar stablecoins sit outside the US, mostly in emerging markets.",
+            "So people in countries with weak currencies are buying digital dollars, and that money ends up lending to the US government. The BIS even found that big inflows push T-bill yields down for a few weeks.",
+            "For wealth management, I think this is the part to watch. Once clients anywhere can hold dollars this easily, banks will have a harder time holding onto cross-border money."
+          ],
+          "sources": [
+            {
+              "url": "https://www.bis.org/publications/bulletin-141-foreign-demand-stablecoins-and-us-dollar",
+              "label": "BIS Bulletin 141: Foreign demand for stablecoins and the US dollar (Dec 3, 2026)"
+            },
+            {
+              "url": "https://cryptonews.net/news/finance/33848172/",
+              "label": "Crypto Briefing: Tether's $122.8B T-bill pile equals 43% of foreign central bank holdings"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "cyber",

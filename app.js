@@ -37,7 +37,7 @@
   const avatarHtml = () => `<span class="av p">${img.complete && img.naturalWidth ? '' : initials}</span>`;
 
   /* notes feed */
-  const notes = [...C.notes].sort((a, b) => (b.pinned - a.pinned) || b.date.localeCompare(a.date));
+  const notes = [...C.notes].sort((a, b) => (!!b.pinned - !!a.pinned) || (b.date || '').localeCompare(a.date || ''));
   $('#count').textContent = C.notes.length ? `${C.notes.length} notes` : 'Notes coming soon';
   let filter = 'all';
   const counts = id => C.notes.filter(n => n.sector === id).length;
@@ -51,13 +51,14 @@
     if (!C.notes.length) { $('#feed').innerHTML = soon('First notes are on the way', `I'm writing about the spaces I'm watching and what I'm building. New posts will show up here as I go.`); return; }
     $('#feed').innerHTML = list.length ? list.map(n => `
       <article class="note">
-        ${avatarHtml()}
         <div class="nb">
-          ${n.pinned ? '<p class="pin">Pinned</p>' : ''}
-          <div class="nh"><strong>${esc(P.name)}</strong><span>· ${esc(fmt(n.date))}</span><span class="tag">${esc(sectorName(n.sector))}</span></div>
-          <h3>${esc(n.title)}</h3>
+          <div class="nh">${n.pinned ? '<span class="pin">📌 Pinned</span>' : ''}${n.date ? `<span>${esc(fmt(n.date))}</span>` : ''}<span class="tag">${esc(sectorName(n.sector))}</span></div>
+          <h3><button class="tgl" aria-expanded="false">${esc(n.title)}<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3>
+          <div class="fold"><div class="fi2">
           ${n.body.map(p => { const m = p.match(/^([A-Z][A-Za-z ]{2,24}): (.*)$/); return m ? `<p><b class="lbl">${esc(m[1])}</b> ${esc(m[2])}</p>` : `<p>${esc(p)}</p>`; }).join('')}
           ${n.link ? `<p><a class="lk" href="${esc(n.link.url)}" target="_blank" rel="noopener">${esc(n.link.label)} →</a></p>` : ''}
+          ${n.sources && n.sources.length ? `<div class="src"><span>Sources</span>${n.sources.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)} ↗</a>`).join('')}</div>` : ''}
+          </div></div>
         </div>
       </article>`).join('')
       : `<p class="empty">Nothing on ${esc(sectorName(filter))} yet. First notes soon.</p>`;
@@ -158,7 +159,7 @@
     $('#p-watching').innerHTML = f
       ? `<div class="fh"><a class="back" href="#watching">← Watching</a><div class="ft">${folderIcon}<div><h3>${esc(f.name)}</h3><p>${esc(f.line)}</p></div></div></div>` +
         (() => {
-          const card = n => `<article class="note"><div class="nb"><div class="nh"><span>${esc(fmt(n.date))}</span></div><h3>${esc(n.title)}</h3>${n.body.map(p => `<p>${esc(p)}</p>`).join('')}</div></article>`;
+          const card = n => `<article class="note"><div class="nb">${n.date ? `<div class="nh"><span>${esc(fmt(n.date))}</span></div>` : ''}<h3><button class="tgl" aria-expanded="false">${esc(n.title)}<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3><div class="fold"><div class="fi2">${n.body.map(p => `<p>${esc(p)}</p>`).join('')}${n.link ? `<p><a class="lk" href="${esc(n.link.url)}" target="_blank" rel="noopener">${esc(n.link.label)} →</a></p>` : ''}${n.sources && n.sources.length ? `<div class="src"><span>Sources</span>${n.sources.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)} ↗</a>`).join('')}</div>` : ''}</div></div></div></article>`;
           const groups = [...new Set(f.items.map(n => n.group).filter(Boolean))];
           if (!f.items.length) return soon('Coming soon', `I'm putting together my notes on ${esc(f.name.toLowerCase())}. They'll land here as I post them.`);
           if (!groups.length) return f.items.map(card).join('');
@@ -193,6 +194,15 @@
     + (offline ? `<div class="offh">Offline</div><div class="offg">${offline}</div>` : '');
 
   drawChips(); drawFeed();
+
+  /* posts are folded to their headline; click to open */
+  document.addEventListener('click', e => {
+    if (e.target.closest('a')) return;
+    const card = e.target.closest('.note'); if (!card || !card.querySelector('.tgl')) return;
+    if (!e.target.closest('.tgl') && card.classList.contains('open')) return;   // let people select text in an open post
+    const open = card.classList.toggle('open');
+    card.querySelector('.tgl').setAttribute('aria-expanded', open);
+  });
 
   /* tabs on the URL hash */
   const tabs = ['notes', 'experience', 'building', 'watching', 'about'];
@@ -305,7 +315,8 @@
     const w = Math.min(W - 2 * pad, (H - 2 * pad) * SW / SH), h = w * SH / SW;
     return {x: (W - w) / 2, y: (H - h) / 2, w, h};
   }
-  const crop = w => (w * SH / SW - w / 3) * .58;  // how much of the scene sits above the banner's 3:1 window
+  const BA = 2.2;            // banner shape (width / height); taller than before so the mountain reads bigger
+  const crop = w => (w * SH / SW - w / BA) * .58;  // how much of the scene sits above the banner window
 
   function measure() {
     travel = spacer.offsetHeight;
@@ -325,7 +336,7 @@
       const ox = s.x + s.w / 2 - open * FOCUS[0], oy = s.y + s.h / 2 - oh * FOCUS[1];
       let x = lerp(ox, tX, f), y = lerp(oy, tY - crop(tW), f), w = lerp(open, tW, f);
       // the photo must cover the shrinking window at every step (no gaps mid-transition)
-      const s0 = startRect(W, H), fx = lerp(s0.x, tX, f), fy = lerp(s0.y, tY, f), fw = lerp(s0.w, tW, f), fh = lerp(s0.h, tW / 3, f);
+      const s0 = startRect(W, H), fx = lerp(s0.x, tX, f), fy = lerp(s0.y, tY, f), fw = lerp(s0.w, tW, f), fh = lerp(s0.h, tW / BA, f);
       w = Math.max(w, fw, fh * SW / SH); const h = w * SH / SW;
       x = Math.min(fx, Math.max(fx + fw - w, x)); y = Math.min(fy, Math.max(fy + fh - h, y));
       drawScene(cx, x, y, w, p, t, f, W, H);
@@ -333,15 +344,18 @@
     if (done || p > .75) { const bw = bcv.width / dpr, bh = bcv.height / dpr; drawScene(bx, 0, -crop(bw), bw, 1, t, 1, bw, bh); }
   }
   function render() {
-    if (document.body.classList.contains('no-intro')) { done = true; shell.style.opacity = 1; P0 = 1; return; }
+    if (document.body.classList.contains('no-intro')) { done = true; shell.style.opacity = 1; shell.classList.add('rv'); P0 = 1; return; }
     const p = travel ? clamp(scrollY / travel) : 1, f = range(p, 0, 1);
     const W = innerWidth, H = innerHeight, tY = tDocY - travel;
     P0 = p; done = p >= .999;
+    // like gregbrenner.ca: once you're through, the intro is gone for good. The scroll space above
+    // collapses, so scrolling up stops at the top of the profile (the Replay button brings it back).
+    if (done) { lock(); return; }
     intro.style.visibility = done ? 'hidden' : 'visible';
     $('#skip').style.visibility = p > .9 ? 'hidden' : 'visible';
     shell.style.transform = done ? 'none' : `translate3d(0,${scrollY - travel}px,0)`;
     // the window itself: a centred landscape rectangle that moves and shrinks into the banner
-    const s = startRect(W, H), fx = lerp(s.x, tX, f), fy = lerp(s.y, tY, f), fw = lerp(s.w, tW, f), fh = lerp(s.h, tW / 3, f);
+    const s = startRect(W, H), fx = lerp(s.x, tX, f), fy = lerp(s.y, tY, f), fw = lerp(s.w, tW, f), fh = lerp(s.h, tW / BA, f);
     // name and scroll cue sit inside the starting frame
     const br = $('.brand').style, cu = $('#cue').style, inset = W < 650 ? 14 : 24;
     br.left = s.x + inset + 'px'; br.top = s.y + inset + 'px';
@@ -352,6 +366,16 @@
     intro.style.opacity = 1 - range(p, .8, .9);
     shell.style.opacity = range(p, .62, .92);
     $('#cue').style.opacity = $('.brand').style.opacity = 1 - range(p, .02, .14);
+  }
+  function lock() {
+    goal = null;
+    const y = Math.max(0, scrollY - travel);
+    document.body.classList.add('no-intro');
+    shell.style.transform = 'none'; shell.style.opacity = 1; intro.style.visibility = 'hidden';
+    scrollTo({top: y, behavior: 'instant'});
+    measure();
+    // then the profile fades in piece by piece: photo, name, bio, tabs, side columns
+    requestAnimationFrame(() => shell.classList.add('rv'));
   }
   // one animation loop for clouds, lights and snow; pauses when the tab is hidden
   let t0 = performance.now();
@@ -387,7 +411,7 @@
   ['pointerdown', 'touchstart', 'keydown'].forEach(t => addEventListener(t, () => { goal = null; }, {passive: true}));
 
   $('#skip').onclick = () => { goal = null; scrollTo({top: travel, behavior: 'instant'}); };
-  $('#replay').onclick = () => { document.body.classList.remove('no-intro'); scrollTo({top: 0, behavior: 'instant'}); measure(); };
+  $('#replay').onclick = () => { shell.classList.remove('rv'); document.body.classList.remove('no-intro'); done = false; scrollTo({top: 0, behavior: 'instant'}); measure(); };
   $('#share').onclick = async e => {
     try { await navigator.clipboard.writeText(location.href.split('#')[0]); e.target.textContent = 'Copied'; }
     catch (_) { e.target.textContent = 'Copy from the address bar'; }

@@ -43,7 +43,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 /* profile */
 .ph{position:sticky;top:0;z-index:5;padding:10px 20px;background:#0a0c0de0;backdrop-filter:blur(10px)}
 .ph h1{margin:0;font-size:18px;font-weight:650}.ph p{margin:0;color:var(--muted);font-size:12px}
-.banner{position:relative;aspect-ratio:3/1;overflow:hidden;background:#1a2022}
+.banner{position:relative;aspect-ratio:2.2/1;overflow:hidden;background:#1a2022}
 
 .pd{padding:0 20px 20px}
 .pa{display:flex;justify-content:space-between;align-items:flex-start;min-height:70px}
@@ -72,7 +72,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 .nh{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap;font-size:14px}
 .nh strong{font-weight:600}.nh span{color:var(--muted);font-size:13px}
 .nh .tag{margin-left:auto;color:var(--accent);font-size:12px}
-.pin{font-size:12px;color:var(--muted);margin:0 0 6px}
+.pin{font-size:12px;color:var(--muted)}
 .note h3{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.25;letter-spacing:-.3px;margin:8px 0 6px}
 .note p{margin:10px 0}
 .note .lk{color:var(--accent);font-size:15px}
@@ -176,3 +176,24 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 .gtip{position:absolute;transform:translateX(-50%);pointer-events:none;white-space:nowrap;font-size:12px;padding:4px 9px;border-radius:8px;
   background:rgba(10,12,13,.92);border:1px solid var(--line);color:var(--text)}
 .gtip[hidden]{display:none}
+
+.src{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;gap:6px;font-size:13px}.src span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#d9a35b;font-weight:600}.src a{color:rgba(255,255,255,.6);text-decoration:none;line-height:1.4}.src a:hover{color:#fff}
+
+/* profile reveal (as on gregbrenner.ca): hidden while the intro runs, then staggered fades once it locks */
+.shell:not(.rv) .av.l,.shell:not(.rv) .pd>*:not(.pa),.shell:not(.rv) .links,.shell:not(.rv) .tabs,.shell:not(.rv) .panel,.shell:not(.rv)>.left,.shell:not(.rv)>.right,.shell:not(.rv) .ph{opacity:0}
+.shell:not(.rv) .av.l{transform:scale(.96)}
+.rv .av.l{transition:opacity .32s ease-out,transform .45s cubic-bezier(.2,.7,.2,1)}
+.rv .ph,.rv .pd>h2,.rv .pd>.handle{transition:opacity .3s ease-out .08s}
+.rv .pd>.bio,.rv .pd>.meta,.rv .pd>.open,.rv .links{transition:opacity .4s ease-out .18s}
+.rv .tabs,.rv .panel{transition:opacity .4s ease-out .3s}
+.rv>.left,.rv>.right{transition:opacity .38s ease-out .42s}
+
+/* foldable posts: headline only until clicked */
+.note:has(.tgl){cursor:pointer}.note.open{cursor:auto}
+.note h3:has(.tgl){margin-bottom:0}
+.tgl{display:flex;width:100%;gap:12px;justify-content:space-between;align-items:flex-start;text-align:left;font:inherit;line-height:inherit;color:inherit}
+.chev{width:20px;height:20px;flex-shrink:0;margin-top:.25em;fill:none;stroke:var(--muted);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s ease,stroke .2s}
+.note:hover .chev{stroke:var(--accent)}.note.open .chev{transform:rotate(180deg)}
+.fold{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .35s cubic-bezier(.2,.7,.2,1),opacity .25s ease}
+.fi2{overflow:hidden;min-height:0}.fi2>:first-child{margin-top:10px}
+.note.open .fold{grid-template-rows:1fr;opacity:1}
