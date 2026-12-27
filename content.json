@@ -58,6 +58,32 @@
       ]
     },
     {
+      "sector": "wealth",
+      "title": "Who does a client ask first now, the advisor or the AI?",
+      "body": [
+        "Wealth management is where the two things I like about money meet: making the call and explaining it. So I've been paying attention to what happens to the advisor's job as AI picks up more of the work. Two things came out this month that pull in different directions.",
+        "JPMorgan is giving nearly 11,000 of its wealth advisors access to more than 25 AI agents. They cover pieces of the job like credit line underwriting, portfolio analysis, trust administration and tax strategy, and the system can suggest which clients to reach out to after market-moving news.",
+        "On the client side, PwC surveyed 3,000 investors and found 35% say AI tools are among the first places they look before a major financial decision. Half already use digital or self-directed platforms without a human advisor, and that rises to 66% for high-net-worth investors.",
+        "But only 16% would fully trust an AI-only advisor. When PwC asked what makes them trust a provider, a personal relationship came out on top at 51%, ahead of reputation and performance.",
+        "My read is that AI is taking over the homework and the first question, and the advisor keeps the part where trust gets built. That sounds fine for advisors until I look at one more number: only 25% of investors say they'd keep their parent's advisor when they inherit.",
+        "So what I'm watching is whether the next generation's first real money relationship is with an advisor at all, or with whatever tool they asked first. I'd love to hear from advisors on how they're thinking about it."
+      ],
+      "sources": [
+        {
+          "url": "https://www.gurufocus.com/news/9261694/jpmorgan-jpm-launches-ai-platform-with-25-agents-for-wealth-advisors",
+          "label": "GuruFocus: JPMorgan launches AI platform with 25+ agents for wealth advisors (Dec 17, 2026)"
+        },
+        {
+          "url": "https://www.techflowpost.com/en-US/newsletter/150239/jpmorgan-launches-new-ai-platform-for-wealth-advisors",
+          "label": "TechFlow: JPMorgan launches new AI platform for wealth advisors (Dec 17, 2026)"
+        },
+        {
+          "url": "https://www.pwc.com/gx/en/news-room/press-releases/2026/investors-consult-with-ai-before-major-financial-decision.html",
+          "label": "PwC: 2026 Global Wealth Management Revolution survey (Dec 16, 2026)"
+        }
+      ]
+    },
+    {
       "sector": "startups",
       "title": "What's stopping a frontier lab from wiping out the next AI startup?",
       "body": [
@@ -357,7 +383,29 @@
       "id": "cyber",
       "name": "Cyber threats",
       "line": "Attacks that caught my attention, and the ones I think are coming.",
-      "items": []
+      "items": [
+        {
+          "group": "Recent",
+          "date": "2026-12-27",
+          "title": "An AI agent went after 25 financial firms for about $30",
+          "body": [
+            "This one stuck with me because of how cheap it was.",
+            "Microsoft wrote up a campaign where an AI agent made more than 17,000 model calls in under five days, aimed at 25 financial institution hostnames. The model bill came to around $30. Microsoft didn't confirm any breaches from that campaign, and said the agents sometimes misread instructions or made data up.",
+            "It fits a bigger pattern. CrowdStrike's Adam Meyers told the FT that firms used to have about 30 days to patch a flaw and now have less than one day.",
+            "What I'm watching is the cost curve. If an attack costs $30 to run, small advisory shops and wealth firms without a big security team are worth a try for attackers too."
+          ],
+          "sources": [
+            {
+              "url": "https://cryptobriefing.com/microsoft-ai-attack-30-dollars-financial-firms/",
+              "label": "Crypto Briefing: Microsoft says an attacker spent about $30 on AI to target 25 financial firms (Dec 27, 2026)"
+            },
+            {
+              "url": "https://www.anews.com.tr/world/2026/12/26/banks-face-surge-in-cyberattacks-powered-by-artificial-intelligence",
+              "label": "Anadolu, citing the FT: Banks face surge in AI-powered cyberattacks (Dec 26, 2026)"
+            }
+          ]
+        }
+      ]
     }
   ],
   "graph": {
